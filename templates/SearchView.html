@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Search Customer</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --accent: #7c4dff;
+      --muted: #6b7280;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, var(--bg), #eef2ff);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .card {
+      width: 100%;
+      max-width: 600px;
+      background: var(--card);
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 18px 0;
+      font-size: 22px;
+      text-align: center;
+      color: #111827;
+      letter-spacing: 0.2px;
+    }
+    form {
+      display: grid;
+      gap: 15px;
+    }
+    label {
+      font-size: 16px;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 6px;
+    }
+    input[type="text"] {
+      padding: 10px 12px;
+      border: 1px solid #e6e9ef;
+      border-radius: 8px;
+      font-size: 17px;
+      outline: none;
+      transition: box-shadow .15s, border-color .15s;
+    }
+    input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 6px 18px rgba(124,77,255,0.12);
+    }
+    button {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 400;
+      font-size: 15px;
+      margin-top: 4px;
+    }
+    button:hover {
+      background: #6b3ce0;
+    }
+    .links {
+      text-align: center;
+      margin-top: 12px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    table {
+      margin: 20px auto;
+      border-collapse: collapse;
+      width: 100%;
+      text-align: center;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+    }
+    th {
+      background-color: #f3f4f6;
+    }
+    p.message {
+      color: red;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Search Customer Account</h1>
+
+    <form method="POST" autocomplete="off">
+      <div class="field">
+        <label for="regnumber">Enter Customer Register Number</label>
+        <input id="regnumber" name="regnumber" type="text" placeholder="e.g. 12345" required />
+      </div>
+
+      <button type="submit">Search</button>
+    </form>
+
+    {% if message %}
+      <p class="message">{{ message }}</p>
+    {% endif %}
+
+    {% if user_data %}
+      <table>
+        <tr>
+          <th>Reg No</th>
+          <th>First Name</th>
+          <th>Last Name</th>
+          <th>Password</th>
+          <th>Account Balance</th>
+        </tr>
+        <tr>
+          <td>{{ user_data.regnumber }}</td>
+          <td>{{ user_data.firstname }}</td>
+          <td>{{ user_data.lastname }}</td>
+          <td>{{ user_data.password }}</td>
+          <td>{{ user_data.accbal }}</td>
+        </tr>
+      </table>
+    {% endif %}
+
+    <div class="links">
+      <p><a href="/">Back to Home</a></p>
+    </div>
+  </div>
+</body>
+</html>
